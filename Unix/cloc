@@ -8599,6 +8599,41 @@ sub remove_pug_block {                       # {{{1
     my ($ra_lines, ) = @_;
     return remove_indented_block($ra_lines, '^(\s*)(//)\s*$');
 } # 1}}}
+sub remove_jihoo_comments {                  # {{{1
+    my ($ra_lines, ) = @_;
+    my @save_lines;
+    my $depth = 0;
+
+    # Jihoo has nested block comments and single-line string/byte literals.
+    # Only recognize literals outside comments, and honor escaped quotes.
+    foreach my $line (@{$ra_lines}) {
+        my $clean_line = '';
+        pos($line) = 0;
+        while (pos($line) < length($line)) {
+            if ($line =~ m{\G/\*}gc) {
+                $clean_line .= ' ' unless $depth;
+                ++$depth;
+            } elsif ($depth) {
+                if ($line =~ m{\G\*/}gc) {
+                    --$depth;
+                } else {
+                    $line =~ m{\G(?:[^*/]+|.)}gcs;
+                }
+            } elsif ($line =~ m{\G//}gc) {
+                last;
+            } elsif ($line =~ m{\G("(?:[^"\\\n]|\\[^\n])*"|'(?:[^'\\\n]|\\[^\n])*')}gc) {
+                $clean_line .= $1;
+            } elsif ($line =~ m{\G([^"'/]+|.)}gcs) {
+                $clean_line .= $1;
+            }
+        }
+        if ($clean_line =~ /\S/) {
+            $clean_line .= "\n" unless $clean_line =~ /\n\z/;
+            push @save_lines, $clean_line;
+        }
+    }
+    return @save_lines;
+} # 1}}}
 sub remove_OCaml_comments {                  # {{{1
     my ($ra_lines, ) = @_;
 
@@ -9365,6 +9400,7 @@ sub set_constants {                          # {{{1
             'itk'         => 'Tcl/Tk'                ,
             'java'        => 'Java'                  ,
             'jcl'         => 'JCL'                   , # IBM Job Control Lang.
+            'jh'          => 'Jihoo'                 ,
             'jl'          => 'Lisp/Julia'            ,
             'jai'         => 'Jai'                   ,
             'janet'       => 'Janet'                 ,
@@ -10932,6 +10968,9 @@ sub set_constants {                          # {{{1
                                 [ 'rm_comments_in_strings', '"', '//', '' ],
                                 [ 'call_regexp_common'  , 'C++'    ],
                             ],
+    'Jihoo'              => [
+                                [ 'remove_jihoo_comments' ],
+                            ],
     'Jinja Template'     => [
                                 [ 'remove_between_general', '{#', '#}' ],
                             ],
@@ -12450,6 +12489,7 @@ sub set_constants {                          # {{{1
     'Java'                         =>   1.36,
     'JavaScript'                   =>   1.48,
     'JavaServer Faces'             =>   1.5 ,
+    'Jihoo'                        =>   1.00,
     'Jinja Template'               =>   1.5 ,
     'JSON'                         =>   2.50,
     'JSON5'                        =>   2.50,

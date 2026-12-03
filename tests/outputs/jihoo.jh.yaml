@@ -1,0 +1,21 @@
+---
+# github.com/AlDanial/cloc
+header : 
+  cloc_url           : github.com/AlDanial/cloc
+  cloc_version       : 2.13
+  elapsed_seconds    : 0.00914382934570312
+  n_files            : 1
+  n_lines            : 17
+  files_per_second   : 109.363370880267
+  lines_per_second   : 1859.17730496454
+  report_file        : tests/outputs/jihoo.jh.yaml
+'Jihoo' :
+  nFiles: 1
+  blank: 2
+  comment: 6
+  code: 9
+SUM: 
+  blank: 2
+  comment: 6
+  code: 9
+  nFiles: 1

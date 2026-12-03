@@ -1,0 +1,17 @@
+// Jihoo line comment with a fake /* opener
+
+/* Outer comment with a double quote: "
+   /* Nested comment containing // */
+   still in the outer comment
+*/
+const URL = "https://example.test/a/* literal */"
+const QUOTE = '"'
+const ESCAPED = "escaped quote: \" // still a string"
+const MARKER = "/*" // not an opening comment
+
+fn main() {
+    let a = 1 /* /* inline nesting */ done */ + 2
+    /* start a block after code */ assert(a == 3) // end of line
+    /* start a multi-line block
+    */ assert(1 /* same line */ == 1)
+}
