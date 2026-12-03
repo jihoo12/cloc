@@ -707,6 +707,11 @@ my @Tests = (
                     'args' => '../tests/inputs/offline.jcl',
                 },
                 {
+                    'name' => 'Jihoo',
+                    'ref'  => '../tests/outputs/jihoo.jh.yaml',
+                    'args' => '../tests/inputs/jihoo.jh',
+                },
+                {
                     'name' => 'Jinja Templates',
                     'ref'  => '../tests/outputs/child_template.jinja2.yaml',
                     'args' => '../tests/inputs/child_template.jinja2',
